@@ -1,0 +1,8 @@
+FACTS ABOUT ME.
+In my personal opinion, DOM was the hardest thing to understand in JavaScript, but when you spend some time on it, you can understand it eventually. The main difference between JS and python is that python works in terminal and JS works on web-pages, but the main things they both do are quite similar; for instance, JS and python both have 'if, else', 'for loop', 'while loop' and etc., they differ from each other only in syntax. Event listeners just watch for an HTML page and wait for something to happen, for example, a click on a button, and then something happens in return (something you write in your JS code).
+
+TO-DO LIST.
+As I already said, DOM is the hardest part for me, but now I can understand the basics. I didn't face any issues while writing this code. I prefer to ask AI only once everything I need, so this is my prompt: 'create a to do list web-page using html, css and js. it must have: an input field to add task, add button to add a task to the list, each task should have a delete button, each task can be marked as complete, counter showing tasks and completed tasks, clear all button. make it look good, add comments to js section, explaining what this or that part does, add console logs for debugging'.
+
+UPDATED PORTFOLIO.
+I have added Scroll reveal animations, smooth scroll navigation, dark mode toggle. The web-page now looks beyyer and mowe professional because of the smooth scrolls and the fact that a user can choose his favourite mode (light or dark). If I had more time, I would add some space for other users to give me some feedback, not just email.

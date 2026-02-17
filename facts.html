@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me</title>
+    <style>
+        :root {
+            --bg-color: #fdfaf6;
+            --card-bg: #ffffff;
+            --accent-color: #a8dadc;
+            --text-color: #555b6e;
+            --button-hover: #91c1c3;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            text-align: center;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        h1 {
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .counter-box {
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .facts-list {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .fact {
+            background: #f9fdfd;
+            margin: 10px 0;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-color);
+            display: none; /* Hidden by default */
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.5s ease;
+        }
+
+        .fact.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .reveal-btn {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .reveal-btn:hover { background-color: var(--button-hover); }
+
+        .reset-btn {
+            background-color: #eee;
+            color: #888;
+        }
+
+        .reset-btn:hover { background-color: #e0e0e0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 id="name">Aylar Annamedova</h1>
+    
+    <div class="counter-box">
+        Facts revealed: <span id="count">0</span> / 5
+    </div>
+
+    <ul class="facts-list" id="factsList">
+        <li class="fact">My favourite movie is 'Scream'.</li>
+        <li class="fact">I own more books than I have actually had time to read.</li>
+        <li class="fact">My favourite band is 'Maneskin'.</li>
+        <li class="fact">My favourite genre of music is rock.</li>
+        <li class="fact">I think the best ideas always come at 2:00 AM.</li>
+    </ul>
+
+    <div class="button-group">
+        <button class="reveal-btn" onclick="revealFact()">Reveal a Fact</button>
+        <button class="reset-btn" onclick="resetFacts()">Reset</button>
+    </div>
+</div>
+
+<script>
+    let currentFactIndex = 0;
+    const facts = document.querySelectorAll('.fact');
+    const counterDisplay = document.getElementById('count');
+
+    function revealFact() {
+        if (currentFactIndex < facts.length) {
+            const fact = facts[currentFactIndex];
+            fact.classList.add('show');
+            currentFactIndex++;
+            counterDisplay.innerText = currentFactIndex;
+        } else {
+            alert("That's all the facts for now!");
+        }
+    }
+
+    function resetFacts() {
+        facts.forEach(fact => {
+            fact.classList.remove('show');
+        });
+        currentFactIndex = 0;
+        counterDisplay.innerText = "0";
+    }
+</script>
+
+</body>
+</html>
